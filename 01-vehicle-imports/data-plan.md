@@ -10,6 +10,8 @@
 | `gross_reserves` | US$ mn, end of month | Gross official reserves, including the China swap | CBSL National Summary Data Page (SDDS), then press releases |
 | `cb_purchases` | US$ mn | Central Bank dollar purchases in the domestic market, value date basis | CBSL "Weekly Economic Indicators", first issue of the following month |
 | `cb_sales` | US$ mn | Central Bank dollar sales, same basis | Same as above |
+| `cb_net_purchases` | US$ mn | Value-date purchases minus value-date sales (derived, not published). The analysis must use this series. | Derived from `cb_purchases` and `cb_sales` |
+| `cb_net_purchases_p2` | US$ mn | Net figure published on WEI p.2, value-date basis only. For checking only; must not be used in the analysis. | CBSL "Weekly Economic Indicators", p.2 |
 
 ## Useful, but not needed to start
 
@@ -28,6 +30,8 @@
 | `vehicle_imports` (personal plus commercial; not a control total for `vehicle_imports_personal`, and cannot be checked until a commercial-vehicle series is in data/raw) | January to September 2026 | US$1,871 mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20261030_external_sector_performance_september_2026_e.pdf |
 | `cb_purchases` | January to December 2025 | US$2,100.4 mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/09_Chapter_02.pdf |
 | `cb_sales` | January to December 2025 | US$108.0 mn | Same as above |
+| `cb_purchases` | July to December 2025 | US$1,027.0 mn | Supplied by the author; source document and link needed |
+| `cb_sales` | July to December 2025 | US$44.7 mn | Supplied by the author; source document and link needed |
 
 These totals came from search excerpts. Open the source files and confirm them first.
 

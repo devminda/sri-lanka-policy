@@ -38,7 +38,26 @@ OLD_WEI = ["WEI_20250606_e.pdf", "WEI_20250704_e.pdf", "WEI_20251003_e.pdf",
 # Added 2026-12-25 (second batch). The dash-as-nil rule applies only to these files.
 NEW_WEI = ["WEI_20250307_e.pdf", "WEI_20260206_e.pdf", "WEI_20260402_e_r.pdf", "WEI_20260605_e.pdf",
            "WEI_20260807_e.pdf", "WEI_20261002_e.pdf", "WEI_20261106_e.pdf"]
-WEI_FILES = OLD_WEI + NEW_WEI
+# Added 2026-12-25 (third batch).
+NEW3_WEI = ["WEI_20260306_e.pdf", "WEI_20260508_e.pdf", "WEI_20260703_e_r.pdf", "WEI_20260904_e (1).pdf",
+            "WEI_20261204_e.pdf"]
+WEI_FILES = OLD_WEI + NEW_WEI + NEW3_WEI
+
+# Cells the author checked by hand on the printed page (file, month, series) -> (value, date confirmed).
+AUTHOR_CONFIRMED = {("WEI_20260306_e.pdf", "2025-02", "cb_sales"): (14.0, "2026-12-25")}
+
+# Central Bank FX series in monthly.csv: value-date figures only, for this window.
+VD_WINDOW = ("2025-01", "2026-10")
+# Official totals used for the dash 'control_total' rule (US$ mn).
+CONTROL_TOTALS = [
+    # (series, first month, last month, total, source)
+    ("cb_sales", "2025-07", "2025-12", 44.7, "Supplied by the author; source document and link needed"),
+    ("cb_purchases", "2025-07", "2025-12", 1027.0, "Supplied by the author; source document and link needed"),
+    ("cb_sales", "2025-01", "2025-12", 108.0, "data-plan.md control total: CBSL Annual Economic Review 2025, Chapter 2 "
+                                             "(link in data-plan.md; file not in data/raw, so its basis is unchecked)"),
+    ("cb_purchases", "2025-01", "2025-12", 2100.4, "data-plan.md control total: CBSL Annual Economic Review 2025, Chapter 2 "
+                                                  "(link in data-plan.md; file not in data/raw, so its basis is unchecked)"),
+]
 
 # Publication order used to pick a value for monthly.csv when sources conflict.
 # WEI: date in file name. table2.04: date in file name. RDT historical: no date in file;
@@ -52,6 +71,9 @@ PUB_DATE = {
     "WEI_20260402_e_r.pdf": "2026-04-02", "WEI_20260605_e.pdf": "2026-06-05",
     "WEI_20260807_e.pdf": "2026-08-07", "WEI_20261002_e.pdf": "2026-10-02",
     "WEI_20261106_e.pdf": "2026-11-06",
+    "WEI_20260306_e.pdf": "2026-03-06", "WEI_20260508_e.pdf": "2026-05-08",
+    "WEI_20260703_e_r.pdf": "2026-07-03", "WEI_20260904_e (1).pdf": "2026-09-04",
+    "WEI_20261204_e.pdf": "2026-12-04",
     F_T203: "2026-02-11", F_T204: "2026-11-30",
     F_RDT_HIST: "2026-10 (inferred, not stated)", F_RDT_OCT26: "2026-11 (inferred, not stated)",
 }
@@ -65,7 +87,7 @@ MONTHS = {m: i for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august",
      "september", "october", "november", "december"], start=1)}
 
-OBS_COLS = ["month", "series", "value", "unit", "source_file", "location", "status", "note"]
+OBS_COLS = ["month", "series", "value", "unit", "source_file", "location", "status", "basis", "note"]
 obs = []
 annual = []
 
@@ -234,10 +256,10 @@ def month_from_words(name, year):
 def wei_highlights(f, doc):
     for pno, page in enumerate(doc):
         text = re.sub(r"\s+", " ", norm(page.get_text()))
-        m = re.search(r"net (purchases(?: based on value date)? by the (?:Central Bank of Sri Lanka \(CBSL\)|CBSL) from "
-                      r"the domestic foreign exchange market|absorption based on value date by the CBSL from the domestic "
-                      r"foreign exchange market|foreign currency supply by the CBSL to the domestic foreign exchange market "
-                      r"based on value date) amounted to US dollars ([\d,]+(?:\.\d+)?) (?:mn|million) in ([A-Za-z]+) (\d{4})", text)
+        m = re.search(r"net ((?:purchases|absorption|supply|foreign currency supply)(?: based on value date)? by the "
+                      r"(?:Central Bank of Sri Lanka(?: \(CBSL\))?|CBSL) (?:from|to) the domestic foreign exchange market"
+                      r"(?: based on value date)?) amounted to US dollars ([\d,]+(?:\.\d+)?) (?:mn|million) in "
+                      r"([A-Za-z]+) (\d{4})", text)
         if m:
             mon = month_from_words(m.group(3), m.group(4))
             if mon >= START:
@@ -248,15 +270,16 @@ def wei_highlights(f, doc):
                     note += "Sentence states value-date basis."
                 else:
                     note += "Basis (value/trade date) not stated."
-                if m.group(1).startswith("foreign currency supply"):
+                if m.group(1).startswith(("foreign currency supply", "supply")):
                     val = -val
                     note += (f" Published as a net SUPPLY (net sale) of US$ {printed} mn; entered as -{printed} so the "
                              "series keeps one sign (purchases positive). Number otherwise as printed.")
                 elif m.group(1).startswith("absorption"):
                     note += " 'Net absorption' (CBSL buying from the market) entered as a positive net purchase."
-                add(obs, mon, "cb_net_purchases", val, "US$ mn", f,
+                add(obs, mon, "cb_net_purchases_p2", val, "US$ mn", f,
                     f"PDF page {pno + 1}, 'Highlights of the Week', External Sector paragraph", "not_stated", note)
                 obs[-1]["_printed"] = printed
+                obs[-1]["basis"] = "value_date" if "value date" in m.group(0) else "not_stated"
         m = re.search(r"gross official reserves were provisionally estimated at US dollars ([\d,]+) mn as at end "
                       r"([A-Za-z]+) (\d{4})", text)
         if m:
@@ -339,6 +362,7 @@ def wei_fx_table(f, doc):
         colmid = [((y[0] + y[2]) / 2) for y in years]
         periods = [month_from_words(mw[4], yw[4]) for mw, yw in zip(mrow, years)]
         value_date = "data are based on value date" in norm(page.get_text())
+        first_row = len(obs)
         for lab_rect, series in ((min(lp, key=lambda x: x.y0), "cb_purchases"), (min(ls, key=lambda x: x.y0), "cb_sales")):
             ws = words_on_line(page, lab_rect.y0 - 1, lab_rect.y1 + 1, xmin=lab_rect.x1 + 5, xmax=r.x1 + 170)
             for k, (mid, mon) in enumerate(zip(colmid, periods)):
@@ -357,17 +381,26 @@ def wei_fx_table(f, doc):
                 dashes = [c for c in cell if c == "-"]
                 if len(nums) == 1 and not dashes:
                     add(obs, mon, series, float(nums[0].replace(",", "")), "US$ mn", f, loc, "not_stated", base)
+                    obs[-1]["_how"] = "printed"
                 elif not nums and dashes:
                     add(obs, mon, series, None, "US$ mn", f, loc, "not_stated",
                         base + " BLANK: cell printed as '-' (dash). The WEI has no legend saying whether '-' means nil "
                                "or not available, so no value entered.")
-                    if f in NEW_WEI:
+                    if value_date:
                         obs[-1]["_dash"] = (pno + 1, base, loc)
+                elif (f, mon, series) in AUTHOR_CONFIRMED:
+                    v, when = AUTHOR_CONFIRMED[(f, mon, series)]
+                    add(obs, mon, series, v, "US$ mn", f, loc, "not_stated",
+                        base + f" Printed {v} with hidden '-' glyph behind it; value confirmed by the author by hand on "
+                               f"{when}. (Text layer holds {cell!r}.)")
+                    obs[-1]["_how"] = "printed (author-confirmed)"
                 else:
                     add(obs, mon, series, None, "US$ mn", f, loc, "not_stated",
                         base + f" BLANK: text layer for this cell holds {cell!r}, which does not match a single printed "
                                "value: the PDF holds overlapping or hidden glyphs here, so the text layer and the printed page may "
                                "differ. No value entered. Check the printed page by hand.")
+        for o in obs[first_row:]:
+            o["basis"] = "value_date" if value_date else "not_stated"
 
 
 def extract_wei():
@@ -377,6 +410,7 @@ def extract_wei():
         wei_fx_table(f, doc)
         wei_reserve_tables(f, doc)
     apply_dash_rule()
+    apply_control_totals()
     add_derived_net()
 
 
@@ -389,7 +423,13 @@ DASH_LOG = []
 
 
 def apply_dash_rule():
-    """New WEI files only: a '-' becomes 0 only if a page 2 net purchases figure for that month confirms it."""
+    """Dashes in issues whose page 14 carries the value-date footnote (d).
+
+    (a) page2_confirms: a value-date page 2 net figure for the month equals the other cell with this one nil,
+        within rounding of the printed page 2 figure.
+    (b) control_total: applied later in apply_control_totals().
+    Dashes in older-basis issues are never set (they stay blank).
+    """
     for r in obs:
         if "_dash" not in r:
             continue
@@ -397,7 +437,8 @@ def apply_dash_rule():
         other = "cb_purchases" if r["series"] == "cb_sales" else "cb_sales"
         ov = [o for o in obs if o["series"] == other and o["month"] == r["month"]
               and o["source_file"] == r["source_file"] and o["value"] != ""]
-        nets = [o for o in obs if o["series"] == "cb_net_purchases" and o["month"] == r["month"] and o["value"] != ""]
+        nets = [o for o in obs if o["series"] == "cb_net_purchases_p2" and o["month"] == r["month"]
+                and o["value"] != "" and o.get("basis") == "value_date"]
         hit = None
         if ov:
             x = float(ov[0]["value"])
@@ -408,17 +449,82 @@ def apply_dash_rule():
                     break
         if hit:
             r["value"] = 0.0
-            r["note"] = (base + f" Value set to 0: a dash was printed ({r['source_file']}, PDF page {page}) and the page 2 "
-                         f"net figure confirms it: {hit['source_file']}, {hit['location'].split(',')[0]}, net "
+            r["_how"] = "nil: page2_confirms"
+            r["note"] = (base + f" NIL (page2_confirms): a dash was printed ({r['source_file']}, PDF page {page}); value set "
+                         f"to 0 because the value-date page 2 net figure confirms it: {hit['source_file']}, PDF page 2, net "
                          f"{hit['value']} vs {other.replace('cb_', '')} {ov[0]['value']} in the same box "
                          f"(within rounding of the printed {hit['_printed']}).")
-            DASH_LOG.append((r["month"], r["series"], r["source_file"], page, hit["source_file"], hit["value"], ov[0]["value"]))
+            DASH_LOG.append((r["month"], r["series"], r["source_file"], page, "page2_confirms",
+                             f"p.2 net {hit['value']} ({hit['source_file']}) vs {other.replace('cb_', '')} {ov[0]['value']}"))
         else:
-            why = ("no page 2 net purchases figure for this month in data/raw" if not nets else
-                   f"page 2 net figure(s) {[n['value'] for n in nets]} do not equal {other.replace('cb_', '')} "
-                   f"{ov[0]['value'] if ov else 'n/a'} with this cell nil")
-            r["note"] = (base + f" BLANK: cell printed as '-' (dash) and not confirmed as nil: {why}. No value entered.")
-            DASH_LOG.append((r["month"], r["series"], r["source_file"], page, None, why, None))
+            why = ("no value-date page 2 net figure for this month in data/raw" if not nets else
+                   f"value-date page 2 net figure(s) {[n['value'] for n in nets]} do not equal "
+                   f"{other.replace('cb_', '')} {ov[0]['value'] if ov else 'n/a'} with this cell nil")
+            r["_why"] = why
+            r["note"] = (base + f" BLANK: cell printed as '-' (dash) and not confirmed as nil: {why}; control-total "
+                         "rule not met (see README). No value entered.")
+
+
+def vd_pick(series, month):
+    rs = [r for r in obs if r["series"] == series and r["month"] == month and r["value"] != ""
+          and r.get("basis") == "value_date"]
+    return max(rs, key=lambda r: PUB_RANK[r["source_file"]]) if rs else None
+
+
+def _months(a, b):
+    out, y, m = [], int(a[:4]), int(a[5:])
+    while f"{y}-{m:02d}" <= b:
+        out.append(f"{y}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+CT_LOG = []
+
+
+def apply_control_totals():
+    for series, a, b, total, src in CONTROL_TOTALS:
+        months = _months(a, b)
+        known = {m: vd_pick(series, m) for m in months}
+        blanks = [m for m in months if known[m] is None]
+        vals = [float(known[m]["value"]) for m in months if known[m] is not None]
+        ssum = round(sum(vals), 1)
+        resid = round(total - ssum, 1)
+        tol = round(0.05 * len(vals), 2)
+        detail = " + ".join(f"{m[5:]}:{known[m]['value']}" for m in months if known[m] is not None)
+        depends = [f"{m} ({known[m]['source_file']})" for m in months
+                   if known[m] is not None and known[m].get("_how") == "printed (author-confirmed)"]
+        entry = {"series": series, "period": f"{a} to {b}", "total": total, "source": src, "sum_known": ssum,
+                 "n_known": len(vals), "residual": resid, "tolerance": tol, "blank_months": blanks,
+                 "arithmetic": f"{total} - ({detail}) = {total} - {ssum} = {resid}; tolerance 0.05 x {len(vals)} = {tol}"}
+        if blanks and abs(resid) <= tol:
+            assigned, unassigned = [], []
+            for m in blanks:
+                dash_rows = [r for r in obs if r["series"] == series and r["month"] == m and "_dash" in r and r["value"] == ""]
+                if not dash_rows:
+                    unassigned.append(m)
+                    continue
+                for r in dash_rows:
+                    page = r["_dash"][0]
+                    r["value"] = 0.0
+                    r["_how"] = "nil: control_total"
+                    r["note"] = (r["_dash"][1] + f" NIL (control_total): a dash was printed ({r['source_file']}, PDF "
+                                 f"page {page}); value set to 0 because the official {series.replace('cb_', '')} total for "
+                                 f"{a} to {b} ({total}; {src}) minus the value-date figures for the other months is "
+                                 f"{resid}, which is 0 within the tolerance of {tol} (0.05 x {len(vals)} summed cells), "
+                                 "and the value cannot be negative."
+                                 + (f" This resolution depends on the author-confirmed value for {', '.join(depends)}."
+                                    if depends else ""))
+                    DASH_LOG.append((m, series, r["source_file"], page, "control_total", entry["arithmetic"]))
+                assigned.append(m)
+            entry["result"] = (f"residual ~0: blank month(s) {assigned} set to nil" +
+                               (f" (depends on author-confirmed {', '.join(depends)})" if depends else "") +
+                               (f"; {unassigned} blank but not a printed dash, left blank" if unassigned else ""))
+        elif blanks:
+            entry["result"] = f"residual {resid} is not ~0: blank month(s) {blanks} left blank"
+        else:
+            entry["result"] = "no blank months; check only"
+        CT_LOG.append(entry)
 
 
 def add_derived_net():
@@ -432,8 +538,8 @@ def add_derived_net():
             loc = d["cb_purchases"]["location"].split(", row")[0] + ", rows 'Purchases' minus 'Sales'"
             add(obs, mon, "cb_net_purchases_derived", round(p - s_, 1), "US$ mn", f, loc, "derived",
                 f"DERIVED (calculated, not published): purchases {p} minus sales {s_} from the same box in this file."
-                + (" Sales value is a dash set to 0 under the dash rule (see the cb_sales row)." if s_ == 0 and "dash" in d["cb_sales"]["note"] else "")
-                + (" Purchases value is a dash set to 0 under the dash rule (see the cb_purchases row)." if p == 0 and "dash" in d["cb_purchases"]["note"] else ""))
+                + (f" Sales value: {d['cb_sales'].get('_how', 'printed')}." if s_ == 0 else ""))
+            obs[-1]["basis"] = d["cb_purchases"]["basis"]
 
 
 # ---------------------------------------------------------------- outputs
@@ -445,64 +551,107 @@ def write_csv(path, cols, rows):
             w.writerow(r)
 
 
+FX = ("cb_purchases", "cb_sales")
+
+
 def build_monthly():
-    series_order = ["vehicle_imports_personal", "transport_equipment_imports", "total_imports",
-                    "gross_reserves", "cb_purchases", "cb_sales", "cb_net_purchases", "cb_net_purchases_derived"]
+    plain = ["vehicle_imports_personal", "transport_equipment_imports", "total_imports", "gross_reserves"]
     vals = {}
     for r in obs:
         if r["value"] == "" or not r["month"]:
             continue
         vals.setdefault((r["month"], r["series"]), []).append(r)
-    months = sorted({m for m, _ in vals})
-    out, conflicts = [], []
+    months = sorted({m for m, _ in vals} | set(_months(*VD_WINDOW)))
+    out, conflicts, blank_vd = [], [], []
+
+    def listing(rs):
+        return "; ".join(f"{r['value']} ({r['source_file']}, published {PUB_DATE[r['source_file']]}, basis "
+                         f"{r.get('basis', '')})" for r in rs)
+
     for m in months:
         row = {"month": m}
-        for s in series_order:
-            rs = vals.get((m, s), [])
+        for s_ in plain:
+            rs = vals.get((m, s_), [])
             if not rs:
-                row[s] = ""
-                row[s + "_source"] = ""
+                row[s_] = row[s_ + "_source"] = ""
                 continue
-            distinct = sorted({float(r["value"]) for r in rs})
             best = max(rs, key=lambda r: PUB_RANK[r["source_file"]])
-            row[s] = best["value"]
-            row[s + "_source"] = best["source_file"]
-            if len(distinct) > 1:
+            row[s_], row[s_ + "_source"] = best["value"], best["source_file"]
+            if len({float(r["value"]) for r in rs}) > 1:
                 inferred = sorted({r["source_file"] for r in rs} & INFERRED)
-                conflicts.append({"month": m, "series": s,
-                                  "values": "; ".join(f"{r['value']} ({r['source_file']}, published {PUB_DATE[r['source_file']]})" for r in rs),
+                conflicts.append({"month": m, "series": s_, "values": listing(rs),
                                   "used": f"{best['value']} from {best['source_file']} (most recently published)",
-                                  "note": (f"Publication date of {', '.join(inferred)} is inferred from its contents, so the "
-                                           "order may be wrong. " if inferred else "")
-                                          + ("WEIs from Feb 2026 state value-date basis (footnote d); earlier WEIs do not, "
-                                             "so differences may reflect a change of basis." if s.startswith("cb_") else "")})
-        for pr in vals.get((m, "cb_net_purchases"), []):
+                                  "note": (f"Publication date of {', '.join(inferred)} is inferred from its contents, so "
+                                           "the order may be wrong." if inferred else "")})
+        in_win = VD_WINDOW[0] <= m <= VD_WINDOW[1]
+        picks = {}
+        for s_ in FX:
+            rs = vals.get((m, s_), [])
+            best = vd_pick(s_, m) if in_win else None
+            picks[s_] = best
+            row[s_] = best["value"] if best else ""
+            row[s_ + "_source"] = best["source_file"] if best else ""
+            if s_ == "cb_sales":
+                row["cb_sales_how"] = best.get("_how", "printed") if best else ""
+            if in_win and not best:
+                blank_vd.append((m, s_))
+            if len({float(r["value"]) for r in rs}) > 1:
+                conflicts.append({"month": m, "series": s_, "values": listing(rs),
+                                  "used": (f"{best['value']} from {best['source_file']} (latest value-date issue)" if best
+                                           else ("blank: outside the value-date window" if not in_win
+                                                 else "blank: no value-date figure")),
+                                  "note": "monthly.csv uses value-date figures only (issues whose page 14 carries "
+                                          "footnote (d)); older-basis values stay in observations.csv."})
+        if picks["cb_purchases"] and picks["cb_sales"]:
+            pv, sv = float(picks["cb_purchases"]["value"]), float(picks["cb_sales"]["value"])
+            row["cb_net_purchases"] = round(pv - sv, 1)
+            row["cb_net_purchases_source"] = (f"DERIVED: purchases {pv} ({picks['cb_purchases']['source_file']}) minus "
+                                              f"sales {sv} ({picks['cb_sales']['source_file']}, {row['cb_sales_how']})")
+        else:
+            row["cb_net_purchases"] = row["cb_net_purchases_source"] = ""
+            if in_win:
+                blank_vd.append((m, "cb_net_purchases"))
+        p2 = vals.get((m, "cb_net_purchases_p2"), [])
+        # monthly.csv shows value-date page 2 figures only (checking column); older-basis ones stay in observations.csv
+        p2_vd = [r for r in p2 if r.get("basis") == "value_date"]
+        if p2_vd:
+            best = max(p2_vd, key=lambda r: PUB_RANK[r["source_file"]])
+            row["cb_net_purchases_p2"], row["cb_net_purchases_p2_source"] = best["value"], best["source_file"]
+            row["cb_net_purchases_p2_basis"] = best["basis"]
+        else:
+            row["cb_net_purchases_p2"] = row["cb_net_purchases_p2_source"] = row["cb_net_purchases_p2_basis"] = ""
+        # published page 2 net vs derived net
+        for pr in p2:
             same = [d for d in vals.get((m, "cb_net_purchases_derived"), []) if d["source_file"] == pr["source_file"]]
             if same:
-                d, where = same[0], "same file"
-            elif row.get("cb_net_purchases_derived") not in ("", None):
-                d = max(vals[(m, "cb_net_purchases_derived")], key=lambda r: PUB_RANK[r["source_file"]])
-                where = "different file"
+                dv, where = float(same[0]["value"]), f"{same[0]['source_file']}, page 14, same file"
+            elif pr["basis"] == "value_date" and row["cb_net_purchases"] != "":
+                dv, where = float(row["cb_net_purchases"]), "monthly.csv value-date net"
             else:
                 continue
-            diff = abs(float(pr["value"]) - float(d["value"]))
+            diff = abs(float(pr["value"]) - dv)
             if diff <= 1e-9:
                 continue
-            within = diff <= _tol(pr["_printed"])
-            conflicts.append({"month": m, "series": "cb_net_purchases vs cb_net_purchases_derived",
-                              "values": f"published {pr['value']} ({pr['source_file']}, page 2); derived {d['value']} "
-                                        f"({d['source_file']}, page 14, {where})",
-                              "used": "both kept, each in its own monthly.csv column",
-                              "note": ("Difference is within rounding of the printed page 2 figure." if within else
-                                       "Difference is larger than rounding. The derived value comes from a later WEI whose "
-                                       "page 14 figures are revised (value-date basis from Feb 2026 issues), so the two "
-                                       "are not on the same basis." if where == "different file" else
+            conflicts.append({"month": m, "series": "cb_net_purchases_p2 vs derived net",
+                              "values": f"published {pr['value']} ({pr['source_file']}, page 2, basis {pr['basis']}); "
+                                        f"derived {dv} ({where})",
+                              "used": ("both kept: cb_net_purchases_p2 and cb_net_purchases in monthly.csv"
+                                       if pr["basis"] == "value_date" else
+                                       "both kept in observations.csv only (older basis, not in monthly.csv)"),
+                              "note": ("Difference is within rounding of the printed page 2 figure."
+                                       if diff <= _tol(pr["_printed"]) else
                                        "Difference is larger than rounding of the printed page 2 figure.")})
         out.append(row)
-    cols = ["month"] + [c for s in series_order for c in (s, s + "_source")]
+    cols = (["month"] + [c for s_ in plain for c in (s_, s_ + "_source")] +
+            ["cb_purchases", "cb_purchases_source", "cb_sales", "cb_sales_source", "cb_sales_how",
+             "cb_net_purchases", "cb_net_purchases_source",
+             "cb_net_purchases_p2", "cb_net_purchases_p2_source", "cb_net_purchases_p2_basis"])
     write_csv(os.path.join(CLEAN, "monthly.csv"), cols, out)
     write_csv(os.path.join(CLEAN, "conflicts.csv"), ["month", "series", "values", "used", "note"], conflicts)
-    return conflicts
+    write_csv(os.path.join(CLEAN, "control_total_checks.csv"),
+              ["series", "period", "total", "source", "sum_known", "n_known", "residual", "tolerance", "blank_months",
+               "result", "arithmetic"], CT_LOG)
+    return conflicts, blank_vd, out
 
 
 def lookup(rows, key, series, src=None):
@@ -558,13 +707,15 @@ def figures_to_confirm():
                                "only 'includes proceeds from the PBOC swap arrangement' without an amount.",
                 "source_file": F_RDT_HIST, "location": "sheet 'Jan-24', country note (II) (cell A148)",
                 "note": "No numeric swap amount is given as a cell value."})
-    cov = lambda ser: ", ".join(sorted({r["month"][5:] for r in obs if r["series"] == ser and r["month"].startswith("2025") and r["value"] != ""}))
-    out.append({"figure": "CBSL net purchases 2025 (about US$2.0bn)", "found_in_raw": "no annual total; monthly values partly",
-                "value_found": "", "source_file": "WEI_*.pdf", "location": "",
-                "note": f"2025 months with a value: purchases {cov('cb_purchases')}; sales {cov('cb_sales')}; "
-                        f"page 2 net {cov('cb_net_purchases')}; derived net {cov('cb_net_purchases_derived')}. "
-                        "WEIs from Feb 2026 give value-date figures that revise some 2025 months, so the months are not on "
-                        "one basis. No annual total in data/raw, and none is calculated here."})
+    vd = {m: (vd_pick("cb_purchases", m), vd_pick("cb_sales", m)) for m in _months("2025-01", "2025-12")}
+    have_p = [m[5:] for m, (a, b) in vd.items() if a]
+    have_s = [m[5:] for m, (a, b) in vd.items() if b]
+    have_n = [m[5:] for m, (a, b) in vd.items() if a and b]
+    ct = "; ".join(f"{e['series']} {e['period']}: {e['result']} ({e['arithmetic']})" for e in CT_LOG)
+    out.append({"figure": "CBSL net purchases 2025 (about US$2.0bn)", "found_in_raw": "no annual net total; value-date monthly values",
+                "value_found": "", "source_file": "WEI_*.pdf (issues with page 14 footnote (d))", "location": "page 14 box",
+                "note": f"Value-date 2025 months: purchases {', '.join(have_p)}; sales {', '.join(have_s)}; calculated net "
+                        f"{', '.join(have_n)}. Control-total checks: {ct}. No annual net total is calculated here."})
     for fig in ("End-2025 NIR targets met", "June 2026 NIR target missed"):
         out.append({"figure": fig, "found_in_raw": "no", "value_found": "", "source_file": "", "location": "",
                     "note": "No IMF report or net-reserve series in data/raw. The Reserve Data Template gives gross "
@@ -591,10 +742,16 @@ def inventory():
         desc[f] = ("CBSL", "Weekly Economic Indicators, 16 pages. Used: page 2 highlights (CBSL net purchases, gross "
                    "reserves), page 14 'Central Bank Purchases and Sales' box, page 15 reserve tables 4.3/4.4. "
                    "No vehicle-import US$ values (only y-o-y % in highlights).")
-        if f in NEW_WEI:
+        if f in NEW_WEI or f in NEW3_WEI:
             desc[f] = (desc[f][0], desc[f][1] + " Second batch (added 2026-12-25).")
         if f in NEW_WEI and f >= "WEI_20260206":
             desc[f] = (desc[f][0], desc[f][1] + " Page 14 footnote (d): intervention data are based on value date.")
+    for f in NEW3_WEI:
+        desc[f] = (desc[f][0], desc[f][1].replace("Second batch", "Third batch")
+                   + ("" if "footnote (d)" in desc[f][1] else " Page 14 footnote (d): intervention data are based on value date."))
+    desc["WEI_20260703_e_r.pdf"] = (desc["WEI_20260703_e_r.pdf"][0], desc["WEI_20260703_e_r.pdf"][1] +
+        " File name ends '_r', but the file does not say it is a revised issue: page 1 shows only '03 July 2026', and "
+        "'Revised' appears only in table footnotes (p.5) and a note on tourism earnings (p.14). Not confirmed as a revision.")
     desc["WEI_20260402_e_r.pdf"] = (desc["WEI_20260402_e_r.pdf"][0], desc["WEI_20260402_e_r.pdf"][1] +
         " File name ends '_r', but the file itself does not say it is a revised issue: page 1 shows only "
         "'02 April 2026', and 'Revised' appears only as ordinary table footnotes (pp.5 and 10). Not confirmed as a revision.")
@@ -619,9 +776,18 @@ def main():
     extract_wei()
     extract_t203()
     obs.sort(key=lambda r: (r["series"], r["month"], r["source_file"]))
+    for r in obs + annual:
+        r.setdefault("basis", "not_applicable")
     write_csv(os.path.join(CLEAN, "observations.csv"), OBS_COLS, obs)
     write_csv(os.path.join(CLEAN, "annual_observations.csv"), ["year"] + OBS_COLS[1:], annual)
-    conflicts = build_monthly()
+    conflicts, blank_vd, _ = build_monthly()
+    dash_rows = [{"month": r["month"], "series": r["series"], "source_file": r["source_file"],
+                  "page": r["_dash"][0], "result": r.get("_how", "blank"),
+                  "reason": r["note"].split("NIL ")[-1] if r["value"] != "" else r.get("_why", "")}
+                 for r in obs if "_dash" in r]
+    write_csv(os.path.join(CLEAN, "dash_decisions.csv"), ["month", "series", "source_file", "page", "result", "reason"],
+              dash_rows)
+    print("value-date blanks in monthly.csv:", blank_vd)
     figures_to_confirm()
     inventory()
     blanks = [r for r in obs + annual if r["value"] == ""]

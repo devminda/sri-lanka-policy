@@ -34,6 +34,8 @@ Version 3, 25 December 2026. Benchmarks corrected after source review, when 2025
 
 - **Test details (set before analysis):** Main test uses February 2025 to October 2026. Imports = personal vehicles. Dollar purchases = net purchases (purchases minus sales). Repeat with personal vehicles plus transport equipment. With only 21 months, the result is suggestive, not proof.
 
+- **Second check (set before analysis):** Repeat the main test for February to December 2025 only, and again without May 2026. If the answer changes, report that the result depends on 2026.
+
 ## Figures to confirm
 
 These come from search results. Replace each one with a primary source before using it.
