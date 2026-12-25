@@ -36,6 +36,8 @@ Version 3, 25 December 2026. Benchmarks corrected after source review, when 2025
 
 - **Second check (set before analysis):** Repeat the main test for February to December 2025 only, and again without May 2026. If the answer changes, report that the result depends on 2026.
 
+- **How strong the evidence must be (set before analysis):** Of the 10 months with above-median vehicle imports, count those with below-median net purchases. 8 or more: strong. 7: suggestive. 5 or 6: no better than chance. 4 or fewer: my prediction is wrong.
+
 ## Figures to confirm
 
 These come from search results. Replace each one with a primary source before using it.
