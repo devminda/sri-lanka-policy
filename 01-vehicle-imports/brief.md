@@ -1,24 +1,24 @@
 # Brief: lifting the vehicle import ban
 
-Version 2, 25 December 2026. Some 2025 results were already known when this version was written. The first version, written earlier, predicted that reserves would fall.
+Version 3, 25 December 2026. Benchmarks corrected after source review, when 2025 results were already known. Version 1 predicted that reserves would fall.
 
 - **Policy type:** Trade, with a tax goal
-- **Question:** Did reopening vehicle imports meet the government's revenue goal without breaking its import limit or weakening foreign reserves?
+- **Question:** Did reopening vehicle imports meet the government's revenue goal while keeping imports close to the official projection and without weakening foreign reserves?
 - **What changed, and when:**
   - 14 December 2024: buses and special-purpose vehicles restart (Gazette 2415/35, dated 18 December 2024). One report says some categories reopened from October 2024.
-  - 11 January 2025: new excise duties announced, 200% to 300% for some vehicles.
+   - 11 January 2025: excise duties on vehicles revised (Gazette 2418/43). The Finance Ministry describes this as a 5.9% inflation adjustment.
   - 1 February 2025: private and goods vehicles reopen (Gazette 2421/44, dated 31 January 2025).
   - 16 May 2026: customs duty on selected vehicles raised from 30% to 45% for a limited period.
-- **What the government said would happen:** About Rs 300bn in vehicle taxes in 2025, with imports held to about US$1.2bn. Reports disagree on the tax target (see the table below).
-- **What success would look like:** In 2025, vehicle taxes of at least Rs 300bn, imports of no more than US$1.2bn, and the IMF programme's net reserves target met.
+- **What the government said would happen:** Vehicle taxes of about 1% of GDP in 2025. The Central Bank projected imports of US$1.2bn, later raised to US$1.5bn.
+- **What success would look like:** In 2025, vehicle taxes of at least 1% of GDP, imports close to the official projection, and the IMF programme's net reserves target met.
 - **Chain of effects:** Ban lifted → pent-up orders, partly paid for with loans → importers buy dollars → fewer dollars for the Central Bank to buy → reserves grow more slowly or the rupee weakens. At the same time: more imports → more duty, excise and VAT → higher revenue.
 - **Who should gain:** The Treasury (taxes), importers and dealers (sales), banks and leasing companies (loans), and buyers who could not get a newer vehicle during the ban.
 - **Who should lose:** Owners and sellers of used vehicles (more competition), other importers and consumers if the rupee weakens, and borrowers who took large loans at peak prices.
 - **What I expect to find:**
-  1. The revenue goal was met, but the import limit was broken.
+    1. The revenue goal was met, but imports went well above even the revised projection of US$1.5bn.
   2. Reserves still rose in 2025, because other dollar inflows were larger than the vehicle bill.
   3. In months with high vehicle imports, the Central Bank bought fewer dollars. This is the part I have not seen evidence for yet.
-- **What result would prove me wrong:** For 1, confirmed 2025 vehicle taxes below Rs 300bn, or imports at or below US$1.2bn. For 3, Central Bank dollar purchases were below their median in fewer than half of the months when vehicle imports were above theirs.
+- **What result would prove me wrong:** For 1, confirmed 2025 vehicle taxes below 1% of GDP, or imports at or below US$1.5bn. For 2, reserves lower at the end of 2025 than at the end of 2024. For 3, Central Bank dollar purchases were below their median in fewer than half of the months when vehicle imports were above theirs.
 - **What would have happened without it:** Vehicle imports would have stayed near zero, and most of the vehicle tax would not have been collected. Some of that money would have been spent on other taxed goods, so the net revenue gain is smaller than the headline figure.
 - **Other events in the same period:**
   - IMF disbursements, remittances and tourism: push reserves up.
@@ -26,7 +26,7 @@ Version 2, 25 December 2026. Some 2025 results were already known when this vers
   - US tariffs (44% announced April 2025, cut to 30% in July and 20% from August): risk to export earnings.
   - Higher fuel import costs in 2026: push reserves down.
   - Strong growth in private credit: raises demand for all imports.
-- **Strongest argument against my view:** Reserves rose, the revenue helped the budget, and a five-year ban could not last. Imports were US$1.9bn in 2018, so breaking a US$1.2bn limit may only show that the limit was set too low.
+- **Strongest argument against my view:** Reserves rose, the revenue helped the budget, and a five-year ban could not last. Imports were reportedly US$1.9bn in 2018, so going above the projection may only show that the projection was too low.
 - **Main reader:** Equity researchers covering Sri Lankan banks and leasing companies.
 - **What they could do differently after reading:** Judge how much of the 2025 growth in vehicle lending was a one-off, and which monthly figures warn that import controls may return.
 - **Method:** Compare results with official targets, then do monthly reserve accounting from January 2024 to the latest month. Use DiD on imports by product as support. Treat a link between imports and dollar purchases as evidence, not proof.
@@ -38,8 +38,8 @@ These come from search results. Replace each one with a primary source before us
 
 | Figure | Reported value | Lead |
 |---|---|---|
-| Vehicle tax target, 2025 | Rs 300bn | https://www.dailymirror.lk/breaking-news/Govt-targets-Rs-300bn-from-vehicle-taxes-but-many-remain-skeptical/108-303007 |
-| Same target, other report | Rs 700bn | https://www.themorning.lk/articles/aS9PFJ09StqLByaMQdox |
+| Vehicle imports, full year 2025 | US$2,047mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260130_external_sector_performance_december_2025_e.pdf |
+| Vehicle tax target, 2025 | about 1% of GDP | Treasury Secretary's speech, 18 February 2025 (link in sources.md) |
 | Vehicle taxes, Jan to Sep 2025 | Rs 349bn | https://www.ft.lk/front-page/Govt-earns-Rs-349-b-from-vehicle-imports-in-first-nine-months/44-783630 |
 | Vehicle imports, Jan to Nov 2025 | US$1.7bn | https://www.ft.lk/top-story/Vehicle-imports-rebound-to-second-highest-month-in-Nov-2025-reach-1-7-b-YTD/26-786373 |
 | Vehicle imports, 2018 and 2019 | US$1.9bn and US$1.4bn | https://www.themorning.lk/articles/ew59VUEinekAXrxU6KDM |

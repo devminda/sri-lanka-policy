@@ -14,18 +14,23 @@ This repo holds articles on how specific policies affected Sri Lanka's economy. 
 3. Keep "what happened after the policy" separate from "what the policy caused". Say which one a sentence claims.
 4. Always state the strongest alternative explanation.
 5. Apply the same standard to every government and party.
-6. Never edit files in `data/raw/`. Write cleaned data to `data/clean/` using a script or notebook that can be rerun.
+6. Never edit existing files in `data/raw/`. Only `data-collector` may add files there and update `downloads.csv`. Write cleaned data to `data/clean/` using a script or notebook that can be rerun.
 7. If data is missing, say so. Never fill a gap with an estimate unless it is labelled as one, with the arithmetic shown.
 
 ## Order of work
 
 1. The author fills in `brief.md`, including what result would prove them wrong.
 2. `source-finder` fills in `sources.md`.
-3. `data-analyst` builds the data and charts.
-4. The author writes `draft.md`.
-5. `skeptic` attacks the argument.
-6. `fact-checker` checks every number.
-7. The author makes the changes and publishes.
+3. The author reviews the sources and agrees `data-plan.md`.
+4. `data-collector` downloads the files and extracts the numbers.
+5. `data-validator` checks them and writes `data/validation-report.md`.
+6. `data-analyst` runs the analysis and makes charts. Do not start it unless the verdict is `READY` or `READY WITH CAVEATS`.
+7. The author writes `draft.md`.
+8. `skeptic` attacks the argument.
+9. `fact-checker` checks every number.
+10. The author makes the changes and publishes.
+
+If the validator finds errors, send them back to `data-collector`, then run `data-validator` again. The validator never fixes data itself.
 
 Stop after each step and let the author review before starting the next one.
 
