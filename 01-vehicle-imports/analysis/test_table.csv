@@ -1,0 +1,22 @@
+month,vehicle_imports_personal,transport_equipment_imports,imports_sum,cb_net_purchases,cb_sales_how,imports_above_median,np_below_median,counts_for_H1
+2025-02,3.534,17.448,20.982,41.0,printed (author-confirmed),False,True,False
+2025-03,28.18,25.37,53.55,334.1,nil: control_total,False,False,False
+2025-04,107.076,38.322,145.398,205.5,printed,False,False,False
+2025-05,91.865,32.704,124.568,281.0,printed,False,False,False
+2025-06,126.841,42.814,169.655,130.2,printed,False,True,False
+2025-07,145.659,55.024,200.683,72.0,printed,False,True,False
+2025-08,198.918,57.991,256.909,356.0,nil: control_total,True,False,False
+2025-09,227.512,67.734,295.246,187.8,nil: control_total,True,False,False
+2025-10,205.595,68.074,273.668,60.3,printed,True,True,True
+2025-11,227.637,62.78,290.417,52.5,printed,True,True,True
+2025-12,240.923,70.249,311.172,253.7,printed,True,False,False
+2026-01,163.803,72.637,236.44,200.3,printed,True,False,False
+2026-02,148.43,56.428,204.858,461.0,nil: page2_confirms,True,False,False
+2026-03,147.514,68.239,215.753,48.8,printed,False,True,False
+2026-04,161.322,54.109,215.431,-12.9,printed,True,True,True
+2026-05,207.766,63.356,271.122,-211.3,printed,True,True,True
+2026-06,143.332,49.952,193.284,70.5,printed,False,True,False
+2026-07,180.154,71.921,252.075,348.6,nil: page2_confirms,True,False,False
+2026-08,138.75,64.563,203.312,579.0,nil: page2_confirms,False,False,False
+2026-09,144.45,68.565,213.015,64.2,printed,False,True,False
+2026-10,119.654,48.239,167.893,191.3,nil: page2_confirms,False,False,False
