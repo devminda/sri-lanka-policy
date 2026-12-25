@@ -38,6 +38,15 @@ Version 3, 25 December 2026. Benchmarks corrected after source review, when 2025
 
 - **How strong the evidence must be (set before analysis):** Of the 10 months with above-median vehicle imports, count those with below-median net purchases. 8 or more: strong. 7: suggestive. 5 or 6: no better than chance. 4 or fewer: my prediction is wrong.
 
+## Hypothesis for the main test (set before analysis)
+- **Null (H0):** Monthly vehicle imports and the Central Bank's net dollar purchases are unrelated.
+- **Alternative (H1):** Months with higher vehicle imports have lower net dollar purchases (one-sided).
+- **Main measure:** Of the 10 months with above-median imports, how many have below-median net purchases.
+- **Decision rule:** 8 or more: reject H0. 7: suggestive only. 6 or fewer: do not reject H0. 4 or fewer also counts against my prediction.
+- **Supporting measures:** Spearman correlation and permutation p-value. These do not override the main measure.
+- **Known limits:** 21 months is a small sample. Monthly data moves in trends, so nearby months are not independent and p-values may look stronger than they are. Repeat the permutation test by shifting one series in time, which keeps those trends.
+- **What this cannot show:** That vehicle imports caused the change.
+
 ## Figures to confirm
 
 These come from search results. Replace each one with a primary source before using it.
