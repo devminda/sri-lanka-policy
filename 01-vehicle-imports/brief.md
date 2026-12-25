@@ -32,6 +32,8 @@ Version 3, 25 December 2026. Benchmarks corrected after source review, when 2025
 - **Method:** Compare results with official targets, then do monthly reserve accounting from January 2024 to the latest month. Use DiD on imports by product as support. Treat a link between imports and dollar purchases as evidence, not proof.
 - **My connections to anyone involved:** [Fill in before publishing, or write "none".]
 
+- **Test details (set before analysis):** Main test uses February 2025 to October 2026. Imports = personal vehicles. Dollar purchases = net purchases (purchases minus sales). Repeat with personal vehicles plus transport equipment. With only 21 months, the result is suggestive, not proof.
+
 ## Figures to confirm
 
 These come from search results. Replace each one with a primary source before using it.

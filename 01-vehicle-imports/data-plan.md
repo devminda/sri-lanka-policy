@@ -6,7 +6,7 @@
 
 | Series name | Unit | Definition | Where to look first |
 |---|---|---|---|
-| `vehicle_imports` | US$ mn | Personal and commercial vehicles together | CBSL Economic Data Library, external sector tables, then the monthly "External Sector Performance" press releases |
+| `vehicle_imports` | US$ mn | Personal and commercial vehicles together. This is not the same as the clean series `vehicle_imports_personal`, which is personal vehicles alone (CBSL table 2.04, "Personal vehicles"). No commercial-vehicle series is in data/raw yet, so `vehicle_imports` has not been built. | CBSL Economic Data Library, external sector tables, then the monthly "External Sector Performance" press releases |
 | `gross_reserves` | US$ mn, end of month | Gross official reserves, including the China swap | CBSL National Summary Data Page (SDDS), then press releases |
 | `cb_purchases` | US$ mn | Central Bank dollar purchases in the domestic market, value date basis | CBSL "Weekly Economic Indicators", first issue of the following month |
 | `cb_sales` | US$ mn | Central Bank dollar sales, same basis | Same as above |
@@ -24,8 +24,8 @@
 
 | Series | Period | Official total | Source |
 |---|---|---|---|
-| `vehicle_imports` | January to December 2025 | US$2,047 mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260130_external_sector_performance_december_2025_e.pdf |
-| `vehicle_imports` | January to September 2026 | US$1,871 mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20261030_external_sector_performance_september_2026_e.pdf |
+| `vehicle_imports` (personal plus commercial; not a control total for `vehicle_imports_personal`, and cannot be checked until a commercial-vehicle series is in data/raw) | January to December 2025 | US$2,047 mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260130_external_sector_performance_december_2025_e.pdf |
+| `vehicle_imports` (personal plus commercial; not a control total for `vehicle_imports_personal`, and cannot be checked until a commercial-vehicle series is in data/raw) | January to September 2026 | US$1,871 mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20261030_external_sector_performance_september_2026_e.pdf |
 | `cb_purchases` | January to December 2025 | US$2,100.4 mn | https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/09_Chapter_02.pdf |
 | `cb_sales` | January to December 2025 | US$108.0 mn | Same as above |
 
