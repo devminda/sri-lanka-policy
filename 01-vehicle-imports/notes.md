@@ -1,6 +1,6 @@
 # Notes for the article: lifting the vehicle import ban
 
-Stage 1 notes, 25 December 2026. Each fact gives its source and page or file. "Unverified" means the primary document was not opened. All CBSL monthly figures are provisional.
+Stage 1 notes, 25 December 2026. Each fact gives its source and page or file. "Unverified" means the primary document was not opened. All CBSL monthly figures are provisional. Corrected on 31 December 2026 after the fact-check: the Newswire wording, the valuation rule, and the page numbers for the swap, the loan limits and the IMF Supplement.
 
 **FSR** means the CBSL Financial Stability Review 2026 (`data/raw/fsr_2026e.pdf`). It covers data to end June 2026, with some later updates. Page numbers are the printed numbers.
 
@@ -23,7 +23,7 @@ Stage 1 notes, 25 December 2026. Each fact gives its source and page or file. "U
   - US$1.0bn in the IMF Fourth Review. By December 2025 the IMF expected US$1.8bn (IMF Country Report 25/339, ¶8, pp.6–7).
   - The Governor's forecast, raised from US$1.2bn to US$1.5bn. This comes from Daily FT, 29 Oct 2025, and is **news only**.
   - No document setting a formal "limit" was found (sources.md gap 10).
-- **From 16 May 2026, customs duty on selected vehicles rose from 30% to 45%.** The total tax on an imported car went from about 161% to about 189%. Source: IMF Country Report 26/111 Supplement ¶4, p.135. The extension to end-December 2026 is **news only** (EconomyNext, 3 Dec 2026).
+- **From 16 May 2026, customs duty on selected vehicles rose from 30% to 45%.** The total tax on an imported car went from about 161% to about 189%. Source: IMF Country Report 26/111 Supplement ¶4, Supplement p.2 (PDF p.135). The extension to end-December 2026 is **news only** (EconomyNext, 3 Dec 2026).
 
 **Don't claim:** that there was an official import "limit" of US$1.2bn. Call it a projection, and say which one.
 
@@ -74,7 +74,7 @@ Stage 1 notes, 25 December 2026. Each fact gives its source and page or file. "U
 
 ## 6. What a bank or leasing analyst should watch next
 
-- **Loan-to-value limits on vehicle loans have changed four times since mid-2025** (FSR Figure 5.5 and p.85):
+- **Loan-to-value limits on vehicle loans have changed four times since mid-2025** (FSR pp.85–86, Figure 5.5):
 
   | Change | New commercial vehicles | Other new vehicles | Used vehicles |
   |---|---|---|---|
@@ -83,7 +83,7 @@ Stage 1 notes, 25 December 2026. Each fact gives its source and page or file. "U
   | May 2026 | 60% | 40% | 60% (was 70%) |
 
   - In July 2025, during the surge, the limit for cars was loosened.
-  - From 10 November 2026, a new direction (No. 03 of 2026) ties vehicle values to the tax invoice or customs value. The Governor said lenders had used "artificially inflated vehicle valuations to provide larger loans" (Newswire, 20 Nov 2026; the direction itself was not opened).
+  - From 10 November 2026, a new direction (No. 03 of 2026) values new vehicles at the tax-invoice price, reconditioned vehicles at the dealer's invoice or the customs value, and registered vehicles by a professional valuer. Newswire reports, as a paraphrase and **not a direct quote**, that the Governor said the Central Bank had received complaints about lenders using inflated valuations to give larger loans (Newswire, 20 Nov 2026; the direction itself was not opened).
 - **Vehicle lending grew fast:**
   - Finance companies' vehicle-backed loans grew 46.3% in the year to June 2026, and made up 65.0% of their credit growth (FSR p.57).
   - Vehicle credit rose from 9.8% of all bank and finance company lending at end-2024 to 12.9% at end June 2026 (FSR p.85). Bank leasing is used as a proxy, so this includes some non-vehicle leases (FSR p.84, note 1).
@@ -103,6 +103,6 @@ Stage 1 notes, 25 December 2026. Each fact gives its source and page or file. "U
   - March, August and September 2025 sales were set to zero using official totals; the July–December total has no source document yet.
   - There are no value-date figures for 2024.
   - Source: `data/validation-report.md` §4.
-- **The June 2026 net reserves target.** It was missed, according to news (The Morning, 4 Dec 2026), but the IMF report hasn't been found. Gross reserves also include the China swap of about US$1.4bn (IMF Country Report 26/111, Table 5; ADB ADO April 2026, pp.201–202).
+- **The June 2026 net reserves target.** It was missed, according to news (The Morning, 4 Dec 2026), but the IMF report hasn't been found. Gross reserves also include the China swap of about US$1.4bn (IMF Country Report 26/111, Table 5, p.37; ADB ADO April 2026, pp.201–202). Excluding it, reserves were US$4,716m at end-2024 (IMF Country Report 25/339, p.3) and US$5,395m at end-2025 (IMF Country Report 26/111, p.3 and pp.54–55). The swap counts as usable once reserves without it cover three months of imports (25/339, p.3, note 4).
 
 **Don't claim:** that 21 months of data prove anything either way. The brief itself calls the result "suggestive, not proof".
